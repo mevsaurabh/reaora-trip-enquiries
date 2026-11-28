@@ -88,6 +88,7 @@ export type Database = {
           created_at: string
           customer_name: string
           id: string
+          is_visible: boolean
           rating: number
           review: string
         }
@@ -96,6 +97,7 @@ export type Database = {
           created_at?: string
           customer_name: string
           id?: string
+          is_visible?: boolean
           rating?: number
           review: string
         }
@@ -104,6 +106,7 @@ export type Database = {
           created_at?: string
           customer_name?: string
           id?: string
+          is_visible?: boolean
           rating?: number
           review?: string
         }
