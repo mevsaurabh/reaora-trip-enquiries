@@ -85,10 +85,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "REAORA Travels — Travel Together. Smile Forever." },
-      { name: "description", content: "Group trips, tour packages, hotels and taxis from REAORA Travels. Discover places, create memories, find your people." },
-      { name: "author", content: "REAORA Travels" },
-      { property: "og:title", content: "REAORA Travels — Travel Together. Smile Forever." },
+      { title: "RIAORA Travels — Travel Together. Smile Forever." },
+      { name: "description", content: "Group trips, tour packages, hotels and taxis from RIAORA Travels. Discover places, create memories, find your people." },
+      { name: "author", content: "RIAORA Travels" },
+      { property: "og:title", content: "RIAORA Travels — Travel Together. Smile Forever." },
       { property: "og:description", content: "Group trips, tour packages, hotels and taxis. Discover places, create memories, find your people." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -98,7 +98,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

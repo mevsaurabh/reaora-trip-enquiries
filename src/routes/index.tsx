@@ -11,9 +11,9 @@ import hero from "@/assets/hero.jpg.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "REAORA Travels — Group Trips & Tour Packages" },
-      { name: "description", content: "Discover places, create memories and find your people with REAORA group trips, tour packages, hotels and taxis." },
-      { property: "og:title", content: "REAORA Travels — Group Trips & Tour Packages" },
+      { title: "RIAORA Travels — Group Trips & Tour Packages" },
+      { name: "description", content: "Discover places, create memories and find your people with RIAORA group trips, tour packages, hotels and taxis." },
+      { property: "og:title", content: "RIAORA Travels — Group Trips & Tour Packages" },
       { property: "og:description", content: "Discover places. Create memories. Find your people." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -104,7 +104,7 @@ function Home() {
 
       <section className="bg-navy py-20 text-navy-foreground">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Why REAORA</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Why RIAORA</p>
           <h2 className="mt-2 max-w-2xl text-3xl font-bold md:text-4xl">Strangers at the start. Friends by the end.</h2>
           <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {WHY.map((w) => (

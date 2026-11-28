@@ -4,7 +4,7 @@ import { whatsappLink } from "@/lib/site";
 export function WhatsAppFab() {
   return (
     <a
-      href={whatsappLink("Hi REAORA! I'd like to know more about your trips.")}
+      href={whatsappLink("Hi RIAORA! I'd like to know more about your trips.")}
       target="_blank"
       rel="noreferrer"
       aria-label="Chat on WhatsApp"

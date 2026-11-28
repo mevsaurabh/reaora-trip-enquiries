@@ -7,10 +7,10 @@ import goa from "@/assets/goa.jpg.asset.json";
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Our Services — REAORA Travels" },
-      { name: "description", content: "Tour packages, hotel booking, car rental and taxis, and fully customised trips from REAORA Travels." },
-      { property: "og:title", content: "Our Services — REAORA Travels" },
-      { property: "og:description", content: "Tour packages, hotel booking, car rental and taxis, and fully customised trips from REAORA Travels." },
+      { title: "Our Services — RIAORA Travels" },
+      { name: "description", content: "Tour packages, hotel booking, car rental and taxis, and fully customised trips from RIAORA Travels." },
+      { property: "og:title", content: "Our Services — RIAORA Travels" },
+      { property: "og:description", content: "Tour packages, hotel booking, car rental and taxis, and fully customised trips from RIAORA Travels." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

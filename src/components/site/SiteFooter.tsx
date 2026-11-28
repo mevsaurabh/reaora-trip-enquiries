@@ -8,7 +8,7 @@ export function SiteFooter() {
     <footer className="bg-navy text-navy-foreground">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4">
         <div className="md:col-span-2">
-          <Logo light />
+          <Logo light large />
           <p className="mt-4 max-w-sm text-sm text-navy-foreground/70">{SITE.philosophy} Group trips, tour packages, hotels and taxis — planned by people who love travelling together.</p>
           <p className="mt-4 font-display text-lg font-semibold text-primary">{SITE.tagline}</p>
         </div>
@@ -36,7 +36,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-navy-foreground/10 py-5 text-center text-xs text-navy-foreground/50">
-        © {new Date().getFullYear()} REAORA Travels. All rights reserved. · <Link to="/admin" className="hover:text-primary">Admin</Link>
+        © {new Date().getFullYear()} RIAORA Travels. All rights reserved. · <Link to="/admin" className="hover:text-primary">Admin</Link>
       </div>
     </footer>
   );

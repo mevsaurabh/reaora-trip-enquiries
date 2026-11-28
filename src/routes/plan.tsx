@@ -6,9 +6,9 @@ import manali from "@/assets/manali.jpg.asset.json";
 export const Route = createFileRoute("/plan")({
   head: () => ({
     meta: [
-      { title: "Plan Your Trip — REAORA Travels" },
+      { title: "Plan Your Trip — RIAORA Travels" },
       { name: "description", content: "Tell us your destination, dates, group size and budget. We'll prepare a customised quotation." },
-      { property: "og:title", content: "Plan Your Trip — REAORA Travels" },
+      { property: "og:title", content: "Plan Your Trip — RIAORA Travels" },
       { property: "og:description", content: "Tell us your destination, dates, group size and budget. We'll prepare a customised quotation." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

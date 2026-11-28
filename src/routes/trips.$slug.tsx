@@ -10,8 +10,8 @@ import { formatDates, formatPrice, whatsappLink, type Faq, type ItineraryDay } f
 export const Route = createFileRoute("/trips/$slug")({
   loader: ({ context, params }) => context.queryClient.ensureQueryData(tripQuery(params.slug)),
   head: ({ loaderData }) => {
-    if (!loaderData) return { meta: [{ title: "Trip — REAORA Travels" }, { name: "robots", content: "noindex" }] };
-    const title = `${loaderData.title} — REAORA Travels`;
+    if (!loaderData) return { meta: [{ title: "Trip — RIAORA Travels" }, { name: "robots", content: "noindex" }] };
+    const title = `${loaderData.title} — RIAORA Travels`;
     return {
       meta: [
         { title },

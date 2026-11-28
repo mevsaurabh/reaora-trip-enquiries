@@ -9,9 +9,9 @@ import varanasi from "@/assets/varanasi.jpg.asset.json";
 export const Route = createFileRoute("/trips/")({
   head: () => ({
     meta: [
-      { title: "Explore Trips — REAORA Travels" },
-      { name: "description", content: "Browse upcoming REAORA group trips: destinations, dates, duration and what's included." },
-      { property: "og:title", content: "Explore Trips — REAORA Travels" },
+      { title: "Explore Trips — RIAORA Travels" },
+      { name: "description", content: "Browse upcoming RIAORA group trips: destinations, dates, duration and what's included." },
+      { property: "og:title", content: "Explore Trips — RIAORA Travels" },
       { property: "og:description", content: "Upcoming group trips across India." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

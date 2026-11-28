@@ -8,10 +8,10 @@ import { SITE, whatsappLink } from "@/lib/site";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Us — REAORA Travels" },
-      { name: "description", content: "Talk to the REAORA team on WhatsApp, by email, or send us an enquiry." },
-      { property: "og:title", content: "Contact Us — REAORA Travels" },
-      { property: "og:description", content: "Talk to the REAORA team on WhatsApp, by email, or send us an enquiry." },
+      { title: "Contact Us — RIAORA Travels" },
+      { name: "description", content: "Talk to the RIAORA team on WhatsApp, by email, or send us an enquiry." },
+      { property: "og:title", content: "Contact Us — RIAORA Travels" },
+      { property: "og:description", content: "Talk to the RIAORA team on WhatsApp, by email, or send us an enquiry." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

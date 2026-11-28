@@ -1,11 +1,11 @@
 // Business contact details shown across the site. Replace with the real values.
 export const SITE = {
-  name: "REAORA Travels",
+  name: "RIAORA Travels",
   tagline: "Travel Together. Smile Forever.",
   philosophy: "Rediscover Yourself Through Every Journey.",
   whatsapp: "910000000000", // placeholder: digits only, with country code
   phoneDisplay: "+91 00000 00000",
-  email: "hello@reaoratravels.com",
+  email: "hello@riaoratravels.com",
   location: "Rewa, Madhya Pradesh, India",
   instagram: "https://instagram.com/",
   facebook: "https://facebook.com/",

@@ -47,9 +47,9 @@ export function EnquiryForm({ kind, tripId, tripTitle, showTravelFields = false,
       <div className="rounded-2xl bg-accent p-6 text-center">
         <CheckCircle2 className="mx-auto size-10 text-primary" />
         <h3 className="mt-3 text-lg font-semibold text-secondary">Thank you! Your enquiry is in.</h3>
-        <p className="mt-1 text-sm text-muted-foreground">The REAORA team will contact you shortly.</p>
+        <p className="mt-1 text-sm text-muted-foreground">The RIAORA team will contact you shortly.</p>
         <Button asChild variant="outline" className="mt-4 rounded-full">
-          <a href={whatsappLink(tripTitle ? `Hi! I just enquired about ${tripTitle}.` : "Hi REAORA! I just sent an enquiry.")} target="_blank" rel="noreferrer">Chat on WhatsApp</a>
+          <a href={whatsappLink(tripTitle ? `Hi! I just enquired about ${tripTitle}.` : "Hi RIAORA! I just sent an enquiry.")} target="_blank" rel="noreferrer">Chat on WhatsApp</a>
         </Button>
       </div>
     );

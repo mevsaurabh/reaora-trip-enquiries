@@ -7,9 +7,9 @@ import khajuraho from "@/assets/khajuraho.jpg.asset.json";
 export const Route = createFileRoute("/destinations")({
   head: () => ({
     meta: [
-      { title: "Destinations — REAORA Travels" },
+      { title: "Destinations — RIAORA Travels" },
       { name: "description", content: "Places and experiences we travel to: Varanasi, Khajuraho, Rishikesh, Manali, Goa and more." },
-      { property: "og:title", content: "Destinations — REAORA Travels" },
+      { property: "og:title", content: "Destinations — RIAORA Travels" },
       { property: "og:description", content: "Places and experiences we travel to: Varanasi, Khajuraho, Rishikesh, Manali, Goa and more." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -19,11 +19,11 @@ type Trip = Database["public"]["Tables"]["trips"]["Row"];
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { title: "Admin — REAORA Travels" },
-      { name: "description", content: "REAORA Travels admin dashboard." },
+      { title: "Admin — RIAORA Travels" },
+      { name: "description", content: "RIAORA Travels admin dashboard." },
       { name: "robots", content: "noindex" },
-      { property: "og:title", content: "Admin — REAORA Travels" },
-      { property: "og:description", content: "REAORA Travels admin dashboard." },
+      { property: "og:title", content: "Admin — RIAORA Travels" },
+      { property: "og:description", content: "RIAORA Travels admin dashboard." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
