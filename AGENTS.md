@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## REAORA Travels
+- Public pages read trips/testimonials through server functions in src/lib/trips.functions.ts using a publishable-key client; why: SSR-friendly and RLS limits anon to published rows.
+- Enquiries are inserted only server-side (submitEnquiry, service client) after zod validation; anon has no insert grant; why: no public write path to the table.
+- An enquiry is not a booking; keep bookings/payments a separate concept if added; why: business rule from the owner's plan.
+- Admin access = `admin` row in public.user_roles; emails listed in public.admin_emails get it automatically on sign-up via trigger; admin UI uses the browser client and RLS enforces access.
+- Business contact details live in src/lib/site.ts (SITE); why: one place to update phone/WhatsApp/email.
+- Trip cover images are links (public storage buckets are blocked in this workspace).
