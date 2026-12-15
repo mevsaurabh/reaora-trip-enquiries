@@ -44,7 +44,7 @@ function Home() {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-navy text-navy-foreground">
-        <img src={IMAGES.hero} alt="Friends travelling together at sunrise in the mountains" fetchPriority="high" className="absolute inset-0 -z-10 size-full object-cover" />
+        <img src={IMAGES.rishikesh} alt="Lakshman Jhula bridge over the Ganga in Rishikesh, with green hills behind" fetchPriority="high" className="absolute inset-0 -z-10 size-full object-cover" />
         <div className="absolute inset-0 -z-10 bg-hero-overlay" />
         <div className="mx-auto flex min-h-[85vh] max-w-7xl flex-col justify-end px-4 pb-20 pt-32 sm:px-6">
           <p className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">{SITE.tagline}</p>
