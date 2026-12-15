@@ -60,9 +60,9 @@ function TripPage() {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-navy text-navy-foreground">
-        <img src={trip.cover_image} alt={trip.title} fetchPriority="high" className="absolute inset-0 -z-10 size-full object-cover" />
-        <div className="absolute inset-0 -z-10 bg-hero-overlay" />
-        <div className="mx-auto max-w-7xl px-4 pb-14 pt-40 sm:px-6">
+        <img src={trip.cover_image} alt={trip.title} fetchPriority="high" className="absolute inset-0 z-0 size-full object-cover" />
+        <div className="pointer-events-none absolute inset-0 z-10 bg-hero-overlay" />
+        <div className="relative z-20 mx-auto max-w-7xl px-4 pb-14 pt-40 sm:px-6">
           <Link to="/trips" className="text-sm text-navy-foreground/80 hover:text-primary">← All trips</Link>
           <p className="mt-4 text-sm font-semibold uppercase tracking-[0.2em] text-primary">{trip.travel_type} trip</p>
           <h1 className="mt-2 text-4xl font-bold md:text-6xl">{trip.title}</h1>
