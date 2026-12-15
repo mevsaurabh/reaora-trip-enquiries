@@ -33,6 +33,7 @@ use the editor.
 - Backend is the owner's own Supabase project (not Lovable Cloud); auth is Supabase email/password; why: owner chose to run on their Supabase account.
 - Public pages read trips/testimonials through server functions in src/lib/trips.functions.ts using a publishable-key client; why: SSR-friendly and RLS limits anon to published rows.
 - Enquiries are inserted only server-side (submitEnquiry, service client) after zod validation; anon has no insert grant; why: no public write path to the table.
+- submitEnquiry emails the owner with notifyOwner (@lovable.dev/email-js, LOVABLE_API_KEY) only after the row is saved, and its result never changes the visitor's answer; honeypot (`website`) submissions are stored but not emailed; why: no email domain is set up and a failed alert must not lose an enquiry.
 - An enquiry is not a booking; keep bookings/payments a separate concept if added; why: business rule from the owner's plan.
 - Traveller pages live under src/routes/_authenticated (ssr:false, redirect to /login); profiles row auto-created by trigger; submitEnquiry sets user_id from the verified bearer token only; why: client never chooses whose enquiry it is.
 - Admin access = `admin` row in public.user_roles; emails listed in public.admin_emails get it automatically on sign-up via trigger; admin UI uses the browser client and RLS enforces access.

@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { notFound } from "@tanstack/react-router";
 import { z } from "zod";
 import { publicClient } from "./public.server";
-import { enquirySchema } from "./enquiry";
+import { buildOwnerEmail, enquirySchema, isSpamEnquiry } from "./enquiry";
 
 export const listTrips = createServerFn({ method: "GET" }).handler(async () => {
   const { data, error } = await publicClient()
@@ -55,7 +55,9 @@ export const submitEnquiry = createServerFn({ method: "POST" })
       const { data: u } = await supabaseAdmin.auth.getUser(auth.slice(7));
       userId = u.user?.id ?? null;
     }
+    const id = crypto.randomUUID();
     const { error } = await supabaseAdmin.from("enquiries").insert({
+      id,
       user_id: userId,
       kind: data.kind,
       trip_id: data.trip_id ?? null,
@@ -72,5 +74,18 @@ export const submitEnquiry = createServerFn({ method: "POST" })
       console.error("enquiry insert failed", error.message);
       return { ok: false as const };
     }
+    // The enquiry is saved; the owner alert never decides the visitor's answer.
+    if (isSpamEnquiry(data)) return { ok: true as const };
+    let tripTitle: string | null = null;
+    if (data.trip_id) {
+      const { data: trip } = await supabaseAdmin.from("trips").select("title").eq("id", data.trip_id).maybeSingle();
+      tripTitle = trip?.title ?? null;
+    }
+    const { notifyOwner } = await import("@lovable.dev/email-js");
+    const result = await notifyOwner(buildOwnerEmail(data, tripTitle), {
+      apiKey: process.env["LOVABLE_API_KEY"],
+      idempotencyKey: `enquiry-${id}`,
+    });
+    console.log("owner notification", JSON.stringify(result));
     return { ok: true as const };
   });

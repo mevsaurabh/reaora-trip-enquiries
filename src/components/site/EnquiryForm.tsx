@@ -72,6 +72,10 @@ export function EnquiryForm({ kind, tripId, tripTitle, showTravelFields = false,
 
   return (
     <form key={prefillKey} onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2" noValidate>
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor={`${kind}-website`}>Website</label>
+        <input id={`${kind}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
       <div>
         <Label htmlFor={`${kind}-name`}>Full name</Label>
         <Input id={`${kind}-name`} name="name" autoComplete="name" defaultValue={profile.data?.full_name ?? ""} className="mt-1.5 bg-background" />
