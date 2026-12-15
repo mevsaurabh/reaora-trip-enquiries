@@ -44,9 +44,9 @@ function Home() {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-navy text-navy-foreground">
-        <img src={IMAGES.hero} alt="Friends travelling together at sunrise in the mountains" width={1536} height={1024} fetchPriority="high" className="absolute inset-0 -z-10 size-full object-cover object-center" />
-        <div className="absolute inset-0 -z-10 bg-hero-overlay" />
-        <div className="mx-auto flex min-h-[85vh] max-w-7xl flex-col justify-end px-4 pb-20 pt-32 sm:px-6">
+        <img src={IMAGES.hero} alt="Friends travelling together at sunrise in the mountains" width={1536} height={1024} fetchPriority="high" className="absolute inset-0 z-0 size-full object-cover object-center" />
+        <div className="pointer-events-none absolute inset-0 z-10 bg-hero-overlay" />
+        <div className="relative z-20 mx-auto flex min-h-[85vh] max-w-7xl flex-col justify-end px-4 pb-20 pt-32 sm:px-6">
           <p className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">{SITE.tagline}</p>
           <h1 className="mt-4 max-w-4xl text-4xl font-bold leading-tight sm:text-6xl">
             Discover Places. Create Memories. <span className="text-primary">Find Your People.</span>
