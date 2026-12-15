@@ -74,8 +74,18 @@ function Home() {
 
       <section className="bg-muted py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Popular destinations</p>
-          <h2 className="mt-2 text-3xl font-bold text-secondary md:text-4xl">Where shall we go next?</h2>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Popular destinations</p>
+              <h2 className="mt-2 text-3xl font-bold text-secondary md:text-4xl">Where shall we go next?</h2>
+            </div>
+            <img
+              src={IMAGES.hero}
+              alt="RIAORA travellers together on a group trip"
+              loading="lazy"
+              className="h-40 w-full max-w-md rounded-3xl object-cover shadow-card sm:h-48"
+            />
+          </div>
           <div className="mt-10 grid auto-rows-[220px] gap-4 md:grid-cols-4">
             {destinations.map((d, i) => (
               <Link key={d.destination} to="/trips/$slug" params={{ slug: d.slug }} className={`group relative overflow-hidden rounded-3xl ${i === 0 ? "md:col-span-2 md:row-span-2" : ""}`}>
