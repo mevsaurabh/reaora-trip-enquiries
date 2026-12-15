@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## RIAORA Travels
+- Backend is the owner's own Supabase project (not Lovable Cloud); auth is Supabase email/password; why: owner chose to run on their Supabase account.
 - Public pages read trips/testimonials through server functions in src/lib/trips.functions.ts using a publishable-key client; why: SSR-friendly and RLS limits anon to published rows.
 - Enquiries are inserted only server-side (submitEnquiry, service client) after zod validation; anon has no insert grant; why: no public write path to the table.
 - An enquiry is not a booking; keep bookings/payments a separate concept if added; why: business rule from the owner's plan.
