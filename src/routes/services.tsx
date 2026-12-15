@@ -27,11 +27,11 @@ function Services() {
           <article key={s.id} id={s.id} className="grid scroll-mt-24 gap-8 rounded-3xl bg-card p-6 shadow-card md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:p-10">
             <div>
               <span className="flex size-14 items-center justify-center rounded-2xl bg-accent text-primary"><s.icon className="size-7" /></span>
-              <h2 className="mt-5 text-3xl font-bold text-secondary">{s.title}</h2>
+              <h2 className="mt-5 text-3xl font-bold text-heading">{s.title}</h2>
               <p className="mt-3 text-muted-foreground">{s.text}</p>
             </div>
             <div>
-              <h3 className="mb-4 font-semibold text-secondary">Enquire about {s.title.toLowerCase()}</h3>
+              <h3 className="mb-4 font-semibold text-heading">Enquire about {s.title.toLowerCase()}</h3>
               <EnquiryForm kind="service" showTravelFields={s.id === "customized-trips"} defaultMessage={`Service: ${s.title}\n`} submitLabel="Send enquiry" />
             </div>
           </article>

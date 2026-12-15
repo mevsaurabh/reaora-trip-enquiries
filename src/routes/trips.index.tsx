@@ -21,7 +21,7 @@ export const Route = createFileRoute("/trips/")({
   component: TripsPage,
 });
 
-const selectCls = "h-10 rounded-full border border-input bg-card px-4 text-sm text-secondary";
+const selectCls = "h-10 rounded-full border border-input bg-card px-4 text-sm text-heading";
 
 function TripsPage() {
   const { data: trips } = useSuspenseQuery(tripsQuery);

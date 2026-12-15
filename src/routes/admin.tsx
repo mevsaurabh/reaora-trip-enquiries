@@ -59,7 +59,7 @@ function AdminPage() {
   if (!roleQ.data)
     return (
       <Shell>
-        <h1 className="text-2xl font-bold text-secondary">No admin access</h1>
+        <h1 className="text-2xl font-bold text-heading">No admin access</h1>
         <p className="mt-2 text-muted-foreground">You're signed in as {session.user.email}, but this account isn't an admin.</p>
         <Button className="mt-6 rounded-full" variant="outline" onClick={() => supabase.auth.signOut()}>Sign out</Button>
       </Shell>
@@ -93,7 +93,7 @@ function SignIn() {
   }
   return (
     <div className="rounded-3xl bg-card p-8 shadow-card">
-      <h1 className="text-2xl font-bold text-secondary">{mode === "in" ? "Admin sign in" : "Create admin account"}</h1>
+      <h1 className="text-2xl font-bold text-heading">{mode === "in" ? "Admin sign in" : "Create admin account"}</h1>
       <form onSubmit={onSubmit} className="mt-6 space-y-4">
         <div><Label htmlFor="admin-email">Email</Label><Input id="admin-email" name="email" type="email" required className="mt-1.5" /></div>
         <div><Label htmlFor="admin-password">Password</Label><Input id="admin-password" name="password" type="password" minLength={8} required className="mt-1.5" /></div>
@@ -112,7 +112,7 @@ function Dashboard({ email }: { email: string }) {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-secondary">Admin dashboard</h1>
+          <h1 className="text-3xl font-bold text-heading">Admin dashboard</h1>
           <p className="text-sm text-muted-foreground">Signed in as {email}</p>
         </div>
         <Button variant="outline" className="rounded-full" onClick={() => supabase.auth.signOut()}>Sign out</Button>
@@ -158,7 +158,7 @@ function Enquiries() {
         <div key={e.id} className="grid gap-3 rounded-2xl bg-card p-5 shadow-card md:grid-cols-[minmax(0,1fr)_auto]">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-semibold text-secondary">{e.name}</span>
+              <span className="font-semibold text-heading">{e.name}</span>
               <span className="rounded-full bg-accent px-2 py-0.5 text-xs capitalize">{e.kind}</span>
               {e.trips?.title && <span className="text-sm text-primary">{e.trips.title}</span>}
             </div>
@@ -207,7 +207,7 @@ function Trips() {
             <div className="flex min-w-0 items-center gap-4">
               {t.cover_image && <img src={t.cover_image} alt="" className="size-14 shrink-0 rounded-xl object-cover" />}
               <div className="min-w-0">
-                <p className="truncate font-semibold text-secondary">{t.title}</p>
+                <p className="truncate font-semibold text-heading">{t.title}</p>
                 <p className="text-xs text-muted-foreground">{t.status === "published" ? "Published" : "Draft"}{t.featured ? " · Featured" : ""} · /trips/{t.slug}</p>
               </div>
             </div>
@@ -357,7 +357,7 @@ function Testimonials() {
   return (
     <div className="mt-4 grid gap-6 lg:grid-cols-2">
       <form onSubmit={(e) => { e.preventDefault(); add.mutate(new FormData(e.currentTarget)); e.currentTarget.reset(); }} className="space-y-3 rounded-2xl bg-card p-5 shadow-card">
-        <h2 className="font-semibold text-secondary">Add testimonial</h2>
+        <h2 className="font-semibold text-heading">Add testimonial</h2>
         <Input name="customer_name" placeholder="Name" required />
         <Input name="city" placeholder="City" />
         <Input name="rating" type="number" min={1} max={5} defaultValue={5} aria-label="Rating" />
@@ -367,7 +367,7 @@ function Testimonials() {
       <div className="space-y-3">
         {q.data?.map((t) => (
           <div key={t.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 rounded-2xl bg-card p-4 shadow-card">
-            <div className="min-w-0"><p className="font-semibold text-secondary">{t.customer_name} <span className="text-sm font-normal text-muted-foreground">{t.city}</span></p><p className="text-sm">{t.review}</p></div>
+            <div className="min-w-0"><p className="font-semibold text-heading">{t.customer_name} <span className="text-sm font-normal text-muted-foreground">{t.city}</span></p><p className="text-sm">{t.review}</p></div>
             <Button size="sm" variant="ghost" onClick={() => del.mutate(t.id)}>Delete</Button>
           </div>
         ))}

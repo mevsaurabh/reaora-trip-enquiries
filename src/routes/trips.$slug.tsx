@@ -26,7 +26,7 @@ export const Route = createFileRoute("/trips/$slug")({
   component: TripPage,
   notFoundComponent: () => (
     <div className="mx-auto max-w-xl px-4 py-24 text-center">
-      <h1 className="text-3xl font-bold text-secondary">Trip not found</h1>
+      <h1 className="text-3xl font-bold text-heading">Trip not found</h1>
       <p className="mt-2 text-muted-foreground">This trip may have ended or moved.</p>
       <Button asChild className="mt-6 rounded-full"><Link to="/trips">See all trips</Link></Button>
     </div>
@@ -38,7 +38,7 @@ function TripError({ reset }: ErrorComponentProps) {
   const router = useRouter();
   return (
     <div className="mx-auto max-w-xl px-4 py-24 text-center">
-      <h1 className="text-2xl font-bold text-secondary">This trip didn't load</h1>
+      <h1 className="text-2xl font-bold text-heading">This trip didn't load</h1>
       <Button className="mt-6 rounded-full" onClick={() => { router.invalidate(); reset(); }}>Try again</Button>
     </div>
   );
@@ -76,29 +76,29 @@ function TripPage() {
             {facts.map((f) => (
               <div key={f.label} className="flex items-center gap-4 rounded-2xl bg-card p-4 shadow-card">
                 <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent text-primary"><f.icon className="size-5" /></span>
-                <div className="min-w-0"><p className="text-xs uppercase tracking-wider text-muted-foreground">{f.label}</p><p className="font-semibold text-secondary">{f.value}</p></div>
+                <div className="min-w-0"><p className="text-xs uppercase tracking-wider text-muted-foreground">{f.label}</p><p className="font-semibold text-heading">{f.value}</p></div>
               </div>
             ))}
           </div>
 
           <section>
-            <h2 className="text-2xl font-bold text-secondary">Overview</h2>
+            <h2 className="text-2xl font-bold text-heading">Overview</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">{trip.description}</p>
             {trip.highlights.length > 0 && (
               <ul className="mt-5 grid gap-2 sm:grid-cols-2">
-                {trip.highlights.map((h) => <li key={h} className="flex gap-2 text-secondary"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{h}</li>)}
+                {trip.highlights.map((h) => <li key={h} className="flex gap-2 text-heading"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{h}</li>)}
               </ul>
             )}
           </section>
 
           {itinerary.length > 0 && (
             <section>
-              <h2 className="text-2xl font-bold text-secondary">Itinerary</h2>
+              <h2 className="text-2xl font-bold text-heading">Itinerary</h2>
               <ol className="mt-5 space-y-4 border-l-2 border-primary/30 pl-6">
                 {itinerary.map((d) => (
                   <li key={d.day} className="relative">
                     <span className="absolute -left-[34px] flex size-6 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">{d.day}</span>
-                    <h3 className="font-semibold text-secondary">Day {d.day}: {d.title}</h3>
+                    <h3 className="font-semibold text-heading">Day {d.day}: {d.title}</h3>
                     <p className="mt-1 text-sm text-muted-foreground">{d.description}</p>
                   </li>
                 ))}
@@ -107,24 +107,24 @@ function TripPage() {
           )}
 
           <section className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-2xl border border-border p-5"><BedDouble className="size-5 text-primary" /><h3 className="mt-2 font-semibold text-secondary">Accommodation</h3><p className="mt-1 text-sm text-muted-foreground">{trip.accommodation || "Shared on enquiry"}</p></div>
-            <div className="rounded-2xl border border-border p-5"><Bus className="size-5 text-primary" /><h3 className="mt-2 font-semibold text-secondary">Transportation</h3><p className="mt-1 text-sm text-muted-foreground">{trip.transportation || "Shared on enquiry"}</p></div>
+            <div className="rounded-2xl border border-border p-5"><BedDouble className="size-5 text-primary" /><h3 className="mt-2 font-semibold text-heading">Accommodation</h3><p className="mt-1 text-sm text-muted-foreground">{trip.accommodation || "Shared on enquiry"}</p></div>
+            <div className="rounded-2xl border border-border p-5"><Bus className="size-5 text-primary" /><h3 className="mt-2 font-semibold text-heading">Transportation</h3><p className="mt-1 text-sm text-muted-foreground">{trip.transportation || "Shared on enquiry"}</p></div>
           </section>
 
           <section className="grid gap-6 sm:grid-cols-2">
             <div>
-              <h2 className="text-xl font-bold text-secondary">What's included</h2>
+              <h2 className="text-xl font-bold text-heading">What's included</h2>
               <ul className="mt-3 space-y-2">{trip.inclusions.map((x) => <li key={x} className="flex gap-2 text-sm"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{x}</li>)}</ul>
             </div>
             <div>
-              <h2 className="text-xl font-bold text-secondary">Not included</h2>
+              <h2 className="text-xl font-bold text-heading">Not included</h2>
               <ul className="mt-3 space-y-2">{trip.exclusions.map((x) => <li key={x} className="flex gap-2 text-sm text-muted-foreground"><X className="mt-0.5 size-4 shrink-0" />{x}</li>)}</ul>
             </div>
           </section>
 
           {faqs.length > 0 && (
             <section>
-              <h2 className="text-2xl font-bold text-secondary">FAQs</h2>
+              <h2 className="text-2xl font-bold text-heading">FAQs</h2>
               <Accordion type="single" collapsible className="mt-3">
                 {faqs.map((f, i) => (
                   <AccordionItem key={i} value={`f${i}`}><AccordionTrigger>{f.q}</AccordionTrigger><AccordionContent>{f.a}</AccordionContent></AccordionItem>
@@ -134,7 +134,7 @@ function TripPage() {
           )}
 
           <section id="enquire" className="scroll-mt-24 rounded-3xl bg-muted p-6 md:p-8">
-            <h2 className="text-2xl font-bold text-secondary">Enquire about this trip</h2>
+            <h2 className="text-2xl font-bold text-heading">Enquire about this trip</h2>
             <p className="mt-1 text-sm text-muted-foreground">An enquiry is not a booking — our team will call you to confirm dates, price and availability.</p>
             <div className="mt-6"><EnquiryForm kind="trip" tripId={trip.id} tripTitle={trip.title} /></div>
           </section>
@@ -143,7 +143,7 @@ function TripPage() {
         <aside className="hidden lg:block">
           <div className="sticky top-24 rounded-3xl bg-card p-6 shadow-card">
             <p className="text-xs uppercase tracking-wider text-muted-foreground">Package price</p>
-            <p className="mt-1 font-display text-2xl font-bold text-secondary">{formatPrice(trip.price)}</p>
+            <p className="mt-1 font-display text-2xl font-bold text-heading">{formatPrice(trip.price)}</p>
             {trip.price != null && <p className="text-xs text-muted-foreground">per person</p>}
             {trip.seats_left != null && <p className="mt-3 text-sm font-semibold text-primary">{trip.seats_left > 0 ? `${trip.seats_left} seats left` : "Sold out"}</p>}
             <Button asChild size="lg" className="mt-6 w-full rounded-full"><a href="#enquire">Enquire about this trip →</a></Button>
@@ -153,7 +153,7 @@ function TripPage() {
       </div>
 
       <div className="sticky bottom-0 z-30 flex items-center justify-between gap-3 border-t border-border bg-background/95 px-4 py-3 backdrop-blur lg:hidden">
-        <span className="min-w-0 truncate font-display font-semibold text-secondary">{formatPrice(trip.price)}</span>
+        <span className="min-w-0 truncate font-display font-semibold text-heading">{formatPrice(trip.price)}</span>
         <Button asChild className="shrink-0 rounded-full"><a href="#enquire">Enquire</a></Button>
       </div>
     </>

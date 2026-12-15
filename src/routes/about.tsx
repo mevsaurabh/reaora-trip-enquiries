@@ -33,7 +33,7 @@ function About() {
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-2">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Our story</p>
-          <h2 className="mt-2 text-3xl font-bold text-secondary md:text-4xl">We bring strangers together and turn them into friends.</h2>
+          <h2 className="mt-2 text-3xl font-bold text-heading md:text-4xl">We bring strangers together and turn them into friends.</h2>
           <p className="mt-4 text-muted-foreground">RIAORA Travels started with a simple idea: travel is better together. From a weekend to Khajuraho to a week in the mountains, we plan journeys where people share stories, sunsets and laughter.</p>
           <p className="mt-3 text-muted-foreground">Whether you're joining alone, with friends or with family, we take care of travel, stays and every little detail — you just show up and enjoy.</p>
         </div>
@@ -44,14 +44,14 @@ function About() {
           {PILLARS.map((p) => (
             <div key={p.title} className="rounded-3xl bg-card p-6">
               <p.icon className="size-8 text-primary" />
-              <h3 className="mt-4 text-lg font-semibold text-secondary">{p.title}</h3>
+              <h3 className="mt-4 text-lg font-semibold text-heading">{p.title}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{p.text}</p>
             </div>
           ))}
         </div>
       </section>
       <section className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6">
-        <h2 className="text-3xl font-bold text-secondary">Join our travel community</h2>
+        <h2 className="text-3xl font-bold text-heading">Join our travel community</h2>
         <p className="mt-3 text-muted-foreground">Our next group is waiting for you.</p>
         <Button asChild size="lg" className="mt-6 rounded-full"><Link to="/trips">Explore trips</Link></Button>
       </section>

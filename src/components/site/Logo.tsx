@@ -16,15 +16,15 @@ export function Logo({ light = false, large = false }: { light?: boolean; large?
         src={IMAGES.logoIcon}
         alt=""
         aria-hidden="true"
-        className={`shrink-0 ${large ? "size-12" : "size-9"}`}
-        width={192}
-        height={192}
+        className={`shrink-0 rounded-[22%] ring-navy-foreground/30 ${light ? "ring-1" : "dark:ring-1"} ${large ? "size-12" : "size-9"}`}
+        width={132}
+        height={132}
       />
       <span className="flex flex-col leading-none">
         <span
           className={`font-display font-bold tracking-tight ${
             large ? "text-2xl" : "text-xl"
-          } ${light ? "text-navy-foreground" : "text-secondary"}`}
+          } ${light ? "text-navy-foreground" : "text-heading"}`}
         >
           RIA<span className="text-primary">O</span>RA
         </span>

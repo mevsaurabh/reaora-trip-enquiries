@@ -54,7 +54,7 @@ function Home() {
           <p className="mt-5 max-w-xl text-lg text-navy-foreground/80">{SITE.philosophy} Group trips, cultural journeys and custom holidays across India.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg" className="rounded-full px-7"><Link to="/trips">Explore Trips</Link></Button>
-            <Button asChild size="lg" variant="outline" className="rounded-full border-navy-foreground/40 bg-transparent px-7 text-navy-foreground hover:bg-navy-foreground hover:text-secondary"><Link to="/plan">Plan Your Trip</Link></Button>
+            <Button asChild size="lg" variant="outline" className="rounded-full border-navy-foreground/40 bg-transparent px-7 text-navy-foreground hover:bg-navy-foreground hover:text-navy"><Link to="/plan">Plan Your Trip</Link></Button>
           </div>
         </div>
       </section>
@@ -63,7 +63,7 @@ function Home() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Upcoming</p>
-            <h2 className="mt-2 text-3xl font-bold text-secondary md:text-4xl">Featured group trips</h2>
+            <h2 className="mt-2 text-3xl font-bold text-heading md:text-4xl">Featured group trips</h2>
           </div>
           <Link to="/trips" className="text-sm font-semibold text-primary hover:underline">See all trips →</Link>
         </div>
@@ -77,7 +77,7 @@ function Home() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Popular destinations</p>
-              <h2 className="mt-2 text-3xl font-bold text-secondary md:text-4xl">Where shall we go next?</h2>
+              <h2 className="mt-2 text-3xl font-bold text-heading md:text-4xl">Where shall we go next?</h2>
             </div>
           </div>
           <div className="mt-10 grid auto-rows-[220px] gap-4 md:grid-cols-4">
@@ -99,12 +99,12 @@ function Home() {
 
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Our services</p>
-        <h2 className="mt-2 text-3xl font-bold text-secondary md:text-4xl">Everything for your journey</h2>
+        <h2 className="mt-2 text-3xl font-bold text-heading md:text-4xl">Everything for your journey</h2>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {SERVICES.map((s) => (
             <Link key={s.id} to="/services" hash={s.id} className="rounded-3xl border border-border bg-card p-6 transition-shadow hover:shadow-card">
               <span className="flex size-12 items-center justify-center rounded-2xl bg-accent text-primary"><s.icon className="size-6" /></span>
-              <h3 className="mt-5 text-lg font-semibold text-secondary">{s.title}</h3>
+              <h3 className="mt-5 text-lg font-semibold text-heading">{s.title}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{s.text}</p>
             </Link>
           ))}
@@ -130,12 +130,12 @@ function Home() {
       {testimonials.length > 0 && (
         <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Travel community</p>
-          <h2 className="mt-2 text-3xl font-bold text-secondary md:text-4xl">What our travellers say</h2>
+          <h2 className="mt-2 text-3xl font-bold text-heading md:text-4xl">What our travellers say</h2>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {testimonials.map((t) => (
               <figure key={t.id} className="rounded-3xl bg-card p-6 shadow-card">
                 <div className="flex gap-0.5 text-primary">{Array.from({ length: t.rating }).map((_, i) => <Star key={i} className="size-4 fill-current" />)}</div>
-                <blockquote className="mt-4 text-secondary">“{t.review}”</blockquote>
+                <blockquote className="mt-4 text-heading">“{t.review}”</blockquote>
                 <figcaption className="mt-4 text-sm font-semibold text-muted-foreground">{t.customer_name}{t.city ? ` · ${t.city}` : ""}</figcaption>
               </figure>
             ))}

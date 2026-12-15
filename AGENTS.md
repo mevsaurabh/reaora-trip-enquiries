@@ -43,3 +43,5 @@ use the editor.
 - The header/footer brand lockup is the logo icon image plus live text, not the full logo artwork; why: the artwork's tagline is unreadable at header size. The full artwork assets stay available for large placements.
 - Home and trip-page banner layers use non-negative z-index values for the image, shade and text; why: keep the photo above the section background and the text above the photo.
 - Root head sets `darkreader-lock`; why: the Dark Reader extension recoloured the banner in the owner's browser.
+- Dark mode is the `dark` class on <html>, set before paint by the inline script from src/lib/theme.ts and stored in localStorage (`THEME_KEY`); no theme library; why: no flash of the wrong mode under SSR.
+- Navy used as a text colour is `text-heading` (navy in light, cream in dark), never `text-secondary`/`text-navy`; `bg-navy` is for surfaces that stay dark in both modes; why: navy text vanishes on the dark background.

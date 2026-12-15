@@ -34,11 +34,11 @@ function Destinations() {
             <article key={name} className="overflow-hidden rounded-3xl bg-card shadow-card">
               <img src={first.cover_image} alt={name} loading="lazy" className="aspect-[16/9] w-full object-cover" />
               <div className="p-6">
-                <h2 className="text-2xl font-bold text-secondary">{name}</h2>
+                <h2 className="text-2xl font-bold text-heading">{name}</h2>
                 <p className="mt-2 text-sm text-muted-foreground">{first.summary}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {list.map((t) => (
-                    <Link key={t.id} to="/trips/$slug" params={{ slug: t.slug }} className="rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-secondary hover:bg-primary hover:text-primary-foreground">{t.title} →</Link>
+                    <Link key={t.id} to="/trips/$slug" params={{ slug: t.slug }} className="rounded-full bg-accent px-4 py-1.5 text-sm font-medium text-heading hover:bg-primary hover:text-primary-foreground">{t.title} →</Link>
                   ))}
                 </div>
               </div>
