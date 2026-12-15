@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { TripCard } from "@/components/site/TripCard";
 import { PageHero } from "@/components/site/PageHero";
 import { tripsQuery } from "@/lib/trip-queries";
-import varanasi from "@/assets/varanasi.jpg.asset.json";
+import { IMAGES } from "@/lib/images";
 
 export const Route = createFileRoute("/trips/")({
   head: () => ({
@@ -49,7 +49,7 @@ function TripsPage() {
 
   return (
     <>
-      <PageHero eyebrow="Explore trips" title="Upcoming group journeys" subtitle="Pick a trip, enquire in a minute, and our team will take it from there." image={varanasi.url} />
+      <PageHero eyebrow="Explore trips" title="Upcoming group journeys" subtitle="Pick a trip, enquire in a minute, and our team will take it from there." image={IMAGES.varanasi} />
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <div className="flex flex-wrap gap-3">
           <select aria-label="Destination" className={selectCls} value={destination} onChange={(e) => setDestination(e.target.value)}>

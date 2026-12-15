@@ -38,4 +38,5 @@ use the editor.
 - Admin access = `admin` row in public.user_roles; emails listed in public.admin_emails get it automatically on sign-up via trigger; admin UI uses the browser client and RLS enforces access.
 - Business contact details live in src/lib/site.ts (SITE); why: one place to update phone/WhatsApp/email.
 - Trip cover images are links (public storage buckets are blocked in this workspace).
-- The header/footer brand lockup is the logo icon asset plus live text, not the full logo artwork; why: the artwork's tagline is unreadable at header size. The full artwork assets stay available for large placements.
+- Site images are real files in public/images, referenced through src/lib/images.ts and by trip rows as /images/<name>; never use .asset.json pointers or /__l5e/ URLs; why: the site is also deployed on Vercel, where Lovable-hosted asset URLs do not exist.
+- The header/footer brand lockup is the logo icon image plus live text, not the full logo artwork; why: the artwork's tagline is unreadable at header size. The full artwork assets stay available for large placements.

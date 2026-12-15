@@ -6,7 +6,7 @@ import { TripCard } from "@/components/site/TripCard";
 import { testimonialsQuery, tripsQuery } from "@/lib/trip-queries";
 import { SERVICES } from "@/lib/services";
 import { SITE } from "@/lib/site";
-import hero from "@/assets/hero.jpg.asset.json";
+import { IMAGES } from "@/lib/images";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -44,7 +44,7 @@ function Home() {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-navy text-navy-foreground">
-        <img src={hero.url} alt="Friends travelling together at sunrise in the mountains" fetchPriority="high" className="absolute inset-0 -z-10 size-full object-cover" />
+        <img src={IMAGES.hero} alt="Friends travelling together at sunrise in the mountains" fetchPriority="high" className="absolute inset-0 -z-10 size-full object-cover" />
         <div className="absolute inset-0 -z-10 bg-hero-overlay" />
         <div className="mx-auto flex min-h-[85vh] max-w-7xl flex-col justify-end px-4 pb-20 pt-32 sm:px-6">
           <p className="text-sm font-semibold uppercase tracking-[0.25em] text-primary">{SITE.tagline}</p>

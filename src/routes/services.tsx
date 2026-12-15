@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/PageHero";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
 import { SERVICES } from "@/lib/services";
-import goa from "@/assets/goa.jpg.asset.json";
+import { IMAGES } from "@/lib/images";
 
 export const Route = createFileRoute("/services")({
   head: () => ({
@@ -21,7 +21,7 @@ export const Route = createFileRoute("/services")({
 function Services() {
   return (
     <>
-      <PageHero eyebrow="Our services" title="One team for your whole journey" subtitle="Packages, stays, cabs or a trip built from scratch — just tell us what you need." image={goa.url} />
+      <PageHero eyebrow="Our services" title="One team for your whole journey" subtitle="Packages, stays, cabs or a trip built from scratch — just tell us what you need." image={IMAGES.goa} />
       <section className="mx-auto max-w-7xl space-y-8 px-4 py-16 sm:px-6">
         {SERVICES.map((s) => (
           <article key={s.id} id={s.id} className="grid scroll-mt-24 gap-8 rounded-3xl bg-card p-6 shadow-card md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] md:p-10">

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import iconAsset from "@/assets/riaora-icon.png.asset.json";
+import { IMAGES } from "@/lib/images";
 
 /**
  * RIAORA Travels brand lockup: the logo icon plus the wordmark set as live text,
@@ -13,12 +13,12 @@ export function Logo({ light = false, large = false }: { light?: boolean; large?
       aria-label="RIAORA Travels home"
     >
       <img
-        src={iconAsset.url}
+        src={IMAGES.logoIcon}
         alt=""
         aria-hidden="true"
         className={`shrink-0 ${large ? "size-12" : "size-9"}`}
-        width={1254}
-        height={1254}
+        width={192}
+        height={192}
       />
       <span className="flex flex-col leading-none">
         <span

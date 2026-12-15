@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { PageHero } from "@/components/site/PageHero";
 import { tripsQuery } from "@/lib/trip-queries";
-import khajuraho from "@/assets/khajuraho.jpg.asset.json";
+import { IMAGES } from "@/lib/images";
 
 export const Route = createFileRoute("/destinations")({
   head: () => ({
@@ -26,7 +26,7 @@ function Destinations() {
   );
   return (
     <>
-      <PageHero eyebrow="Destinations" title="Places that stay with you" subtitle="Spiritual cities, ancient temples, mountains and beaches — each with a story to share." image={khajuraho.url} />
+      <PageHero eyebrow="Destinations" title="Places that stay with you" subtitle="Spiritual cities, ancient temples, mountains and beaches — each with a story to share." image={IMAGES.khajuraho} />
       <section className="mx-auto grid max-w-7xl gap-8 px-4 py-16 sm:px-6 md:grid-cols-2">
         {groups.map(([name, list]) => {
           const first = list[0]!;

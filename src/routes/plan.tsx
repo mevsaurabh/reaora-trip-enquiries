@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero } from "@/components/site/PageHero";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
-import manali from "@/assets/manali.jpg.asset.json";
+import { IMAGES } from "@/lib/images";
 
 export const Route = createFileRoute("/plan")({
   head: () => ({
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/plan")({
 function Plan() {
   return (
     <>
-      <PageHero eyebrow="Customised trips" title="Plan your trip with us" subtitle="Share a few details and our team will send you a customised plan and quotation." image={manali.url} />
+      <PageHero eyebrow="Customised trips" title="Plan your trip with us" subtitle="Share a few details and our team will send you a customised plan and quotation." image={IMAGES.manali} />
       <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
         <div className="rounded-3xl bg-card p-6 shadow-card md:p-10">
           <EnquiryForm kind="custom" showTravelFields submitLabel="Request my custom plan" />

@@ -3,8 +3,7 @@ import { Compass, Eye, HeartHandshake, Target } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/site/PageHero";
 import { SITE } from "@/lib/site";
-import rishikesh from "@/assets/rishikesh.jpg.asset.json";
-import hero from "@/assets/hero.jpg.asset.json";
+import { IMAGES } from "@/lib/images";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -30,7 +29,7 @@ const PILLARS = [
 function About() {
   return (
     <>
-      <PageHero eyebrow="About us" title={SITE.philosophy} subtitle={SITE.tagline} image={rishikesh.url} />
+      <PageHero eyebrow="About us" title={SITE.philosophy} subtitle={SITE.tagline} image={IMAGES.rishikesh} />
       <section className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-2">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Our story</p>
@@ -38,7 +37,7 @@ function About() {
           <p className="mt-4 text-muted-foreground">RIAORA Travels started with a simple idea: travel is better together. From a weekend to Khajuraho to a week in the mountains, we plan journeys where people share stories, sunsets and laughter.</p>
           <p className="mt-3 text-muted-foreground">Whether you're joining alone, with friends or with family, we take care of travel, stays and every little detail — you just show up and enjoy.</p>
         </div>
-        <img src={hero.url} alt="RIAORA travellers together" loading="lazy" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-card" />
+        <img src={IMAGES.hero} alt="RIAORA travellers together" loading="lazy" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-card" />
       </section>
       <section className="bg-muted py-16">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
