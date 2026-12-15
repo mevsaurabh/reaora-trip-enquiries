@@ -47,7 +47,16 @@ export const submitEnquiry = createServerFn({ method: "POST" })
   .inputValidator((d) => enquirySchema.parse(d))
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { getRequestHeader } = await import("@tanstack/react-start/server");
+    // Link the enquiry to the signed-in traveller, verified from their token (never from client input).
+    let userId: string | null = null;
+    const auth = getRequestHeader("authorization");
+    if (auth?.startsWith("Bearer ")) {
+      const { data: u } = await supabaseAdmin.auth.getUser(auth.slice(7));
+      userId = u.user?.id ?? null;
+    }
     const { error } = await supabaseAdmin.from("enquiries").insert({
+      user_id: userId,
       kind: data.kind,
       trip_id: data.trip_id ?? null,
       name: data.name,

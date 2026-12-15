@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { Menu } from "lucide-react";
+import { Menu, UserRound } from "lucide-react";
+import { useSession } from "@/hooks/use-session";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -16,6 +17,8 @@ const NAV = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const session = useSession();
+  const signedIn = !!session;
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
@@ -33,6 +36,11 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
+          {session !== undefined && (
+            <Button asChild variant="ghost" className="hidden rounded-full sm:inline-flex">
+              {signedIn ? <Link to="/account"><UserRound />My account</Link> : <Link to="/login">Log in</Link>}
+            </Button>
+          )}
           <Button asChild className="hidden rounded-full sm:inline-flex">
             <Link to="/plan">Plan Your Trip</Link>
           </Button>
@@ -56,6 +64,13 @@ export function SiteHeader() {
                     {n.label}
                   </Link>
                 ))}
+                <Link
+                  to={signedIn ? "/account" : "/login"}
+                  onClick={() => setOpen(false)}
+                  className="rounded-lg px-3 py-3 text-base font-medium text-secondary data-[status=active]:text-primary"
+                >
+                  {signedIn ? "My account" : "Log in"}
+                </Link>
                 <Button asChild className="mt-4 rounded-full">
                   <Link to="/plan" onClick={() => setOpen(false)}>Plan Your Trip</Link>
                 </Button>

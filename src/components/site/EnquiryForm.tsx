@@ -1,4 +1,6 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { useSession } from "@/hooks/use-session";
 import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2 } from "lucide-react";
 import { useState, type FormEvent } from "react";
@@ -23,6 +25,17 @@ export function EnquiryForm({ kind, tripId, tripTitle, showTravelFields = false,
   const submit = useServerFn(submitEnquiry);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const mutation = useMutation({ mutationFn: (data: EnquiryInput) => submit({ data }) });
+  const session = useSession();
+  const userId = session?.user.id;
+  const profile = useQuery({
+    queryKey: ["profile", userId],
+    enabled: !!userId,
+    queryFn: async () => {
+      const { data } = await supabase.from("profiles").select("full_name,phone").eq("id", userId!).maybeSingle();
+      return data;
+    },
+  });
+  const prefillKey = profile.data ? "p" : "e";
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -58,20 +71,20 @@ export function EnquiryForm({ kind, tripId, tripTitle, showTravelFields = false,
   const field = (name: string) => errors[name] && <p className="mt-1 text-xs text-destructive">{errors[name]}</p>;
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2" noValidate>
+    <form key={prefillKey} onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2" noValidate>
       <div>
         <Label htmlFor={`${kind}-name`}>Full name</Label>
-        <Input id={`${kind}-name`} name="name" autoComplete="name" className="mt-1.5 bg-background" />
+        <Input id={`${kind}-name`} name="name" autoComplete="name" defaultValue={profile.data?.full_name ?? ""} className="mt-1.5 bg-background" />
         {field("name")}
       </div>
       <div>
         <Label htmlFor={`${kind}-phone`}>Phone number</Label>
-        <Input id={`${kind}-phone`} name="phone" type="tel" autoComplete="tel" className="mt-1.5 bg-background" />
+        <Input id={`${kind}-phone`} name="phone" type="tel" autoComplete="tel" defaultValue={profile.data?.phone ?? ""} className="mt-1.5 bg-background" />
         {field("phone")}
       </div>
       <div>
         <Label htmlFor={`${kind}-email`}>Email</Label>
-        <Input id={`${kind}-email`} name="email" type="email" autoComplete="email" className="mt-1.5 bg-background" />
+        <Input id={`${kind}-email`} name="email" type="email" autoComplete="email" defaultValue={session?.user.email ?? ""} className="mt-1.5 bg-background" />
         {field("email")}
       </div>
       <div>

@@ -42,6 +42,7 @@ export type Database = {
           travel_dates: string | null
           travellers: number
           trip_id: string | null
+          user_id: string | null
         }
         ComputedFields: never
         Insert: {
@@ -58,6 +59,7 @@ export type Database = {
           travel_dates?: string | null
           travellers?: number
           trip_id?: string | null
+          user_id?: string | null
         }
         Update: {
           budget?: string | null
@@ -73,6 +75,7 @@ export type Database = {
           travel_dates?: string | null
           travellers?: number
           trip_id?: string | null
+          user_id?: string | null
         }
         Relationships: [
           {
@@ -83,6 +86,31 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          full_name: string
+          id: string
+          phone: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          full_name?: string
+          id: string
+          phone?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          full_name?: string
+          id?: string
+          phone?: string
+          updated_at?: string
+        }
+        Relationships: []
       }
       testimonials: {
         Row: {
