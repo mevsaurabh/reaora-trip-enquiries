@@ -42,3 +42,4 @@ use the editor.
 - Site images are real files in public/images, referenced through src/lib/images.ts and by trip rows as /images/<name>; never use .asset.json pointers or /__l5e/ URLs; why: the site is also deployed on Vercel, where Lovable-hosted asset URLs do not exist.
 - The header/footer brand lockup is the logo icon image plus live text, not the full logo artwork; why: the artwork's tagline is unreadable at header size. The full artwork assets stay available for large placements.
 - Home banner layers use non-negative z-index values for the image, shade and text; why: keep the photo above the section background and the text above the photo.
+- Root head sets `darkreader-lock`; why: the Dark Reader extension recoloured the banner in the owner's browser.

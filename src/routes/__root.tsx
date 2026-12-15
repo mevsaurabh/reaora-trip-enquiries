@@ -85,6 +85,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      // Tells the Dark Reader extension to leave the site's own colours and photos alone.
+      { name: "darkreader-lock", content: "" },
       { title: "RIAORA Travels — Travel Together. Smile Forever." },
       { name: "description", content: "Group trips, tour packages, hotels and taxis from RIAORA Travels. Discover places, create memories, find your people." },
       { name: "author", content: "RIAORA Travels" },
