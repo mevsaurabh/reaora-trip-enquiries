@@ -83,8 +83,8 @@ function Home() {
           <div className="mt-10 grid auto-rows-[220px] gap-4 md:grid-cols-4">
             {destinations.map((d, i) => (
               <Link key={d.destination} to="/trips/$slug" params={{ slug: d.slug }} className={`group relative overflow-hidden rounded-3xl ${i === 0 ? "md:col-span-2 md:row-span-2" : ""}`}>
-                <img src={d.cover_image} alt={d.destination} loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-hero-overlay" />
+                <img src={d.cover_image} alt={d.destination} loading="eager" width={1200} height={800} className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-navy/70 via-navy/10 to-transparent" />
                 <span className="absolute bottom-5 left-5 font-display text-2xl font-semibold text-navy-foreground">{d.destination}</span>
               </Link>
             ))}
