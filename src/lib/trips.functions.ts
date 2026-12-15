@@ -82,10 +82,9 @@ export const submitEnquiry = createServerFn({ method: "POST" })
       tripTitle = trip?.title ?? null;
     }
     const { notifyOwner } = await import("@lovable.dev/email-js");
-    const result = await notifyOwner(buildOwnerEmail(data, tripTitle), {
+    await notifyOwner(buildOwnerEmail(data, tripTitle), {
       apiKey: process.env["LOVABLE_API_KEY"],
       idempotencyKey: `enquiry-${id}`,
     });
-    console.log("owner notification", JSON.stringify(result));
     return { ok: true as const };
   });
