@@ -79,12 +79,6 @@ function Home() {
               <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Popular destinations</p>
               <h2 className="mt-2 text-3xl font-bold text-secondary md:text-4xl">Where shall we go next?</h2>
             </div>
-            <img
-              src={IMAGES.hero}
-              alt="RIAORA travellers together on a group trip"
-              loading="lazy"
-              className="h-40 w-full max-w-md rounded-3xl object-cover shadow-card sm:h-48"
-            />
           </div>
           <div className="mt-10 grid auto-rows-[220px] gap-4 md:grid-cols-4">
             {destinations.map((d, i) => (
@@ -94,6 +88,11 @@ function Home() {
                 <span className="absolute bottom-5 left-5 font-display text-2xl font-semibold text-navy-foreground">{d.destination}</span>
               </Link>
             ))}
+            <Link to="/plan" className="group relative overflow-hidden rounded-3xl md:col-span-4">
+              <img src={IMAGES.hero} alt="RIAORA travellers together on a group trip" loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105" />
+              <div className="absolute inset-0 bg-hero-overlay" />
+              <span className="absolute bottom-5 left-5 font-display text-2xl font-semibold text-navy-foreground">Plan your next adventure →</span>
+            </Link>
           </div>
         </div>
       </section>
