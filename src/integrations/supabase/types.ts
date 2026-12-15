@@ -14,16 +14,238 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      admin_emails: {
+        Row: {
+          email: string
+        }
+        ComputedFields: never
+        Insert: {
+          email: string
+        }
+        Update: {
+          email?: string
+        }
+        Relationships: []
+      }
+      enquiries: {
+        Row: {
+          budget: string | null
+          created_at: string
+          destination: string | null
+          email: string | null
+          id: string
+          kind: string
+          message: string | null
+          name: string
+          phone: string
+          status: string
+          travel_dates: string | null
+          travellers: number
+          trip_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          budget?: string | null
+          created_at?: string
+          destination?: string | null
+          email?: string | null
+          id?: string
+          kind?: string
+          message?: string | null
+          name: string
+          phone: string
+          status?: string
+          travel_dates?: string | null
+          travellers?: number
+          trip_id?: string | null
+        }
+        Update: {
+          budget?: string | null
+          created_at?: string
+          destination?: string | null
+          email?: string | null
+          id?: string
+          kind?: string
+          message?: string | null
+          name?: string
+          phone?: string
+          status?: string
+          travel_dates?: string | null
+          travellers?: number
+          trip_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "enquiries_trip_id_fkey"
+            columns: ["trip_id"]
+            isOneToOne: false
+            referencedRelation: "trips"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      testimonials: {
+        Row: {
+          city: string
+          created_at: string
+          customer_name: string
+          id: string
+          is_visible: boolean
+          rating: number
+          review: string
+        }
+        ComputedFields: never
+        Insert: {
+          city?: string
+          created_at?: string
+          customer_name: string
+          id?: string
+          is_visible?: boolean
+          rating?: number
+          review: string
+        }
+        Update: {
+          city?: string
+          created_at?: string
+          customer_name?: string
+          id?: string
+          is_visible?: boolean
+          rating?: number
+          review?: string
+        }
+        Relationships: []
+      }
+      trips: {
+        Row: {
+          accommodation: string
+          cover_image: string
+          created_at: string
+          departure_from: string
+          description: string
+          destination: string
+          duration_days: number
+          duration_nights: number
+          end_date: string | null
+          exclusions: string[]
+          faqs: NonNullable<Json>
+          featured: boolean
+          highlights: string[]
+          id: string
+          inclusions: string[]
+          itinerary: NonNullable<Json>
+          max_group: number | null
+          min_group: number | null
+          price: number | null
+          seats_left: number | null
+          seats_total: number | null
+          slug: string
+          start_date: string | null
+          status: string
+          summary: string
+          title: string
+          transportation: string
+          travel_type: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          accommodation?: string
+          cover_image?: string
+          created_at?: string
+          departure_from?: string
+          description?: string
+          destination: string
+          duration_days?: number
+          duration_nights?: number
+          end_date?: string | null
+          exclusions?: string[]
+          faqs?: NonNullable<Json>
+          featured?: boolean
+          highlights?: string[]
+          id?: string
+          inclusions?: string[]
+          itinerary?: NonNullable<Json>
+          max_group?: number | null
+          min_group?: number | null
+          price?: number | null
+          seats_left?: number | null
+          seats_total?: number | null
+          slug: string
+          start_date?: string | null
+          status?: string
+          summary?: string
+          title: string
+          transportation?: string
+          travel_type?: string
+          updated_at?: string
+        }
+        Update: {
+          accommodation?: string
+          cover_image?: string
+          created_at?: string
+          departure_from?: string
+          description?: string
+          destination?: string
+          duration_days?: number
+          duration_nights?: number
+          end_date?: string | null
+          exclusions?: string[]
+          faqs?: NonNullable<Json>
+          featured?: boolean
+          highlights?: string[]
+          id?: string
+          inclusions?: string[]
+          itinerary?: NonNullable<Json>
+          max_group?: number | null
+          min_group?: number | null
+          price?: number | null
+          seats_left?: number | null
+          seats_total?: number | null
+          slug?: string
+          start_date?: string | null
+          status?: string
+          summary?: string
+          title?: string
+          transportation?: string
+          travel_type?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +372,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+    },
   },
 } as const
