@@ -1,5 +1,5 @@
 # Roadmap
-- [ ] Real WhatsApp number (waiting on owner)
+- [x] Real WhatsApp number: +91 96448 11202, Instagram @reaoratrips (set 2026-12-15)
 - [ ] Admin email to grant access (waiting on owner)
 - [ ] Owner email notifications for enquiries (needs a verified email domain)
 - [ ] Image uploads in admin (public file storage is blocked in workspace settings)

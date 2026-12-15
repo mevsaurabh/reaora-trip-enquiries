@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Mail, MapPin, MessageCircle } from "lucide-react";
+import { Instagram, Mail, MapPin, MessageCircle } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { PageHero } from "@/components/site/PageHero";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
@@ -33,6 +33,7 @@ function Contact() {
         <div className="space-y-4">
           <a href={whatsappLink()} target="_blank" rel="noreferrer" className="flex items-center gap-4 rounded-2xl bg-primary p-5 text-primary-foreground"><MessageCircle className="size-6 shrink-0" /><div><p className="font-semibold">WhatsApp</p><p className="text-sm opacity-90">{SITE.phoneDisplay}</p></div></a>
           <a href={`mailto:${SITE.email}`} className="flex items-center gap-4 rounded-2xl bg-card p-5 shadow-card"><Mail className="size-6 shrink-0 text-primary" /><div><p className="font-semibold text-secondary">Email</p><p className="text-sm text-muted-foreground">{SITE.email}</p></div></a>
+          <a href={SITE.instagram} target="_blank" rel="noreferrer" className="flex items-center gap-4 rounded-2xl bg-card p-5 shadow-card"><Instagram className="size-6 shrink-0 text-primary" /><div><p className="font-semibold text-secondary">Instagram</p><p className="text-sm text-muted-foreground">@reaoratrips</p></div></a>
           <div className="flex items-center gap-4 rounded-2xl bg-card p-5 shadow-card"><MapPin className="size-6 shrink-0 text-primary" /><div><p className="font-semibold text-secondary">Location</p><p className="text-sm text-muted-foreground">{SITE.location}</p></div></div>
           <div className="pt-4">
             <h2 className="text-xl font-bold text-secondary">Frequently asked</h2>

@@ -3,11 +3,11 @@ export const SITE = {
   name: "RIAORA Travels",
   tagline: "Travel Together. Smile Forever.",
   philosophy: "Rediscover Yourself Through Every Journey.",
-  whatsapp: "910000000000", // placeholder: digits only, with country code
-  phoneDisplay: "+91 00000 00000",
+  whatsapp: "919644811202", // digits only, with country code
+  phoneDisplay: "+91 96448 11202",
   email: "hello@riaoratravels.com",
   location: "Rewa, Madhya Pradesh, India",
-  instagram: "https://instagram.com/",
+  instagram: "https://www.instagram.com/reaoratrips/",
   facebook: "https://facebook.com/",
 };
 
